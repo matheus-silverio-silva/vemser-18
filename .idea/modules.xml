@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/03-JavaPOO/03-JavaPOO.iml" filepath="$PROJECT_DIR$/03-JavaPOO/03-JavaPOO.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/vemser-18.iml" filepath="$PROJECT_DIR$/.idea/vemser-18.iml" />
+    </modules>
+  </component>
+</project>
