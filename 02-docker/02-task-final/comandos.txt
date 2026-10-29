@@ -3,16 +3,14 @@
  Vem Ser DBC - 18ª edição | Módulo 02 - Docker
 ==============================================================================
 
- Aluno: [PREENCHER COM SEU NOME COMPLETO]
+ Aluno: Matheus de Souza Silverio da Silva
  Data:  26/10/2026
 
  Tutorial seguido: https://docs.docker.com/get-started/tutorials/run-an-app/
- Ambiente: Windows + Git Bash (MINGW64) + Docker Desktop
  Usuário Docker Hub: matheussouza123t
 
 ==============================================================================
  ETAPA 0 - PREPARAÇÃO DO AMBIENTE
- Parar os containers do laboratório anterior para liberar a porta 8080.
 ==============================================================================
 
 $ docker stop portal-v1 portal-v2
@@ -21,8 +19,6 @@ portal-v2
 
 ==============================================================================
  ETAPA 1 - CRIAR A PASTA DA ENTREGA E BAIXAR A APLICAÇÃO
- O clone é feito direto na pasta (".") e o .git do projeto original é
- removido para que os arquivos sejam versionados no repositório vemser-18.
 ==============================================================================
 
 $ cd ~/vemser-18/02-docker
@@ -37,8 +33,6 @@ $ rm -rf .git
 
 ==============================================================================
  ETAPA 2 - RODAR UM CONTAINER SIMPLES (welcome-to-docker)
- Baixa uma imagem pronta do Docker Hub, roda um container na porta 8080,
- testa em http://localhost:8080 e remove o container.
 ==============================================================================
 
 $ docker pull docker/welcome-to-docker
@@ -54,8 +48,6 @@ welcome
 
 ==============================================================================
  ETAPA 3 - PREPARAR E VALIDAR O MANIFESTO DOCKER COMPOSE
- O arquivo original (compose.yaml) foi renomeado para docker-compose.yml,
- conforme pedido na entrega. A validação não retornou nenhum erro.
 ==============================================================================
 
 $ mv compose.yaml docker-compose.yml
@@ -64,9 +56,6 @@ $ docker compose config --quiet
 
 ==============================================================================
  ETAPA 4 - SUBIR A APLICAÇÃO COMPLETA COM DOCKER COMPOSE
- Sobe 5 serviços: client (frontend), backend (API), mysql (banco),
- phpmyadmin (gerenciador do banco) e proxy (traefik).
- Testado em http://localhost
 ==============================================================================
 
 $ docker compose up --build --detach
@@ -93,9 +82,6 @@ NAME                         IMAGE                   SERVICE      STATUS        
 
 ==============================================================================
  ETAPA 5 - CONSTRUIR A PRÓPRIA IMAGEM DA APLICAÇÃO
- Gera uma imagem única com frontend + API (os testes do projeto rodam
- durante o build) e sobe um container a partir dela na porta 8080.
- Testado em http://localhost:8080
 ==============================================================================
 
 $ cd ~/vemser-18/02-docker/02-task-final
@@ -123,8 +109,6 @@ latest: digest: sha256:772201c31b5a0df73003b1d2861782fb2d14c99fc1b520a266f3a7cd1
 
 ==============================================================================
  ETAPA 7 - LIMPEZA
- Remove o container avulso e derruba toda a stack do Compose
- (containers, rede e volume do banco).
 ==============================================================================
 
 $ docker rm --force todo
@@ -146,7 +130,7 @@ $ docker compose down --volumes
 $ cd ~/vemser-18
 $ git status
 $ git add -A
-$ git commit -m "task final docker: getting-started todo app"
+$ git commit -m "task final docker"
 $ git push
 
 ==============================================================================
