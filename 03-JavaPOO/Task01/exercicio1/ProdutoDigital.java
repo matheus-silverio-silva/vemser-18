@@ -1,7 +1,9 @@
 package exercicio1;
 
 public class ProdutoDigital extends Produto {
-    private double tamanhoArquivoMB ;
+    private static final double TAXA_POR_MB = 0.10;
+
+    private double tamanhoArquivoMB;
 
     public ProdutoDigital(String nome, double precoBase, double tamanhoArquivoMB) {
         super(nome, precoBase);
@@ -10,11 +12,11 @@ public class ProdutoDigital extends Produto {
     public double getTamanhoArquivoMB() {
         return tamanhoArquivoMB;
     }
-    public void setTamanhoArquivoMB(double taxaDownload) {
-        this.tamanhoArquivoMB = taxaDownload;
+    public void setTamanhoArquivoMB(double tamanhoArquivoMB) {
+        this.tamanhoArquivoMB = tamanhoArquivoMB;
     }
     @Override
     public double calcularPrecoFinal() {
-            return getPrecoBase() + (this.tamanhoArquivoMB * 0.10);
+        return getPrecoBase() + (this.tamanhoArquivoMB * TAXA_POR_MB);
     }
 }

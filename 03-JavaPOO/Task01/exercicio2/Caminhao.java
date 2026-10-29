@@ -1,20 +1,20 @@
 package exercicio2;
 
 public class Caminhao extends Veiculo {
-    private double capacidadeCarga;
+    private double capacidadeCargaToneladas;
     private int quantidadeEixos;
 
-    public Caminhao(String marca, String modelo, int ano, double precoBase, double capacidadeCarga, int quantidadeEixos) {
-        super(marca, modelo, ano, precoBase);
-        this.capacidadeCarga = capacidadeCarga;
+    public Caminhao(String marca, String modelo, int anoFabricacao, double precoBase, double capacidadeCargaToneladas, int quantidadeEixos) {
+        super(marca, modelo, anoFabricacao, precoBase);
+        this.capacidadeCargaToneladas = capacidadeCargaToneladas;
         this.quantidadeEixos = quantidadeEixos;
     }
 
-    public double getCapacidadeCarga() {
-        return capacidadeCarga;
+    public double getCapacidadeCargaToneladas() {
+        return capacidadeCargaToneladas;
     }
-    public void setCapacidadeCarga(double capacidadeCarga) {
-        this.capacidadeCarga = capacidadeCarga;
+    public void setCapacidadeCargaToneladas(double capacidadeCargaToneladas) {
+        this.capacidadeCargaToneladas = capacidadeCargaToneladas;
     }
     public int getQuantidadeEixos() {
         return quantidadeEixos;
@@ -25,6 +25,12 @@ public class Caminhao extends Veiculo {
 
     @Override
     public double calcularImposto() {
-        return getPrecoBase() + (this.capacidadeCarga > 10000 ? 1000 : 0) + (this.quantidadeEixos > 3 ? 500 : 0);
+        return getPrecoBase() + (this.capacidadeCargaToneladas > 10 ? 1000 : 0) + (this.quantidadeEixos > 3 ? 500 : 0);
+    }
+    @Override
+    public void exibirInformacoes() {
+        super.exibirInformacoes();
+        System.out.println("Capacidade de carga (t): " + this.capacidadeCargaToneladas);
+        System.out.println("Quantidade de eixos: " + this.quantidadeEixos);
     }
 }

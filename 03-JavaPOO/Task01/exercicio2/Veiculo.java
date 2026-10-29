@@ -3,13 +3,13 @@ package exercicio2;
 public class Veiculo {
     private String marca;
     private String modelo;
-    private int ano;
+    private int anoFabricacao;
     private double precoBase;
 
-    public Veiculo(String marca, String modelo, int ano, double precoBase) {
+    public Veiculo(String marca, String modelo, int anoFabricacao, double precoBase) {
         this.marca = marca;
         this.modelo = modelo;
-        this.ano = ano;
+        this.anoFabricacao = anoFabricacao;
         this.precoBase = precoBase;
     }
     public String getMarca() {
@@ -24,11 +24,11 @@ public class Veiculo {
     public void setModelo(String modelo) {
         this.modelo = modelo;
     }
-    public int getAno() {
-        return ano;
+    public int getAnoFabricacao() {
+        return anoFabricacao;
     }
-    public void setAno(int ano) {
-        this.ano = ano;
+    public void setAnoFabricacao(int anoFabricacao) {
+        this.anoFabricacao = anoFabricacao;
     }
     public double getPrecoBase() {
         return precoBase;
@@ -39,5 +39,11 @@ public class Veiculo {
 
     public double calcularImposto() {
         return this.precoBase;
+    }
+    public void exibirInformacoes() {
+        System.out.println("Marca: " + this.marca);
+        System.out.println("Modelo: " + this.modelo);
+        System.out.println("Ano de fabricação: " + this.anoFabricacao);
+        System.out.println("Preço base: " + this.precoBase);
     }
 }

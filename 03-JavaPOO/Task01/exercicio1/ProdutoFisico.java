@@ -4,10 +4,10 @@ public class ProdutoFisico extends Produto {
     private double peso;
     private double taxaFrete;
 
-    public ProdutoFisico(String nome, double precoBase, double peso) {
+    public ProdutoFisico(String nome, double precoBase, double peso, double taxaFrete) {
         super(nome, precoBase);
         this.peso = peso;
-        this.taxaFrete = calcularTaxaFrete();
+        this.taxaFrete = taxaFrete;
     }
     public double getPeso() {
         return peso;
@@ -21,11 +21,8 @@ public class ProdutoFisico extends Produto {
     public void setTaxaFrete(double taxaFrete) {
         this.taxaFrete = taxaFrete;
     }
-    public double calcularTaxaFrete() {
-        return this.peso * (this.taxaFrete / 100);
-    }
     @Override
     public double calcularPrecoFinal() {
-        return getPrecoBase() + calcularTaxaFrete();
+        return getPrecoBase() + (this.peso * this.taxaFrete);
     }
 }
