@@ -1,0 +1,349 @@
+:root {
+  /* paleta com variáveis css, seguindo o modelo da Aula01 */
+  /* cores da saúde: azul = confiança, verde = bem-estar, vermelho = urgência */
+  /* todas validadas no verificador de contraste (mínimo AA: 4.5:1 texto, 3:1 componentes) */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;          /* 17.0:1 sobre o --bg */
+  --text-muted: #334155;    /* 9.9:1 sobre o --bg */
+  --primary: #0b4f9c;       /* 7.7:1 sobre o --bg | branco sobre ele: 8.0:1 */
+  --primary-hover: #083a73;
+  --primary-light: #eaf2fb;
+  --secondary: #0e6b45;     /* verde: branco sobre ele 6.5:1 */
+  --alert: #b42318;         /* vermelho de urgência: 6.6:1 sobre branco */
+  --alert-light: #fef3f2;
+  --border: #64748b;        /* borda de campos: 4.8:1 */
+  --focus: #b45309;         /* laranja escuro: 4.8:1 sobre o --bg */
+  --text-on-primary: #ffffff;
+}
+
+/* modo alto contraste: o JS coloca a classe .alto-contraste no <body>
+   e só trocamos os valores das variáveis */
+body.alto-contraste {
+  --bg: #000000;
+  --surface: #000000;
+  --text: #ffffff;
+  --text-muted: #ffffff;
+  --primary: #ffe14d;
+  --primary-hover: #ffffff;
+  --primary-light: #000000;
+  --secondary: #ffe14d;
+  --alert: #ff8a80;
+  --alert-light: #000000;
+  --border: #ffffff;
+  --focus: #ffe14d;
+  --text-on-primary: #000000;
+}
+
+/* '*' é o seletor universal --> seleciona todos os elementos, incluindo pseudo-elementos */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* seletor de tag: seleciona todos os elementos do tipo especificado */
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* seletor composto */
+h1, h2, h3 {
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+p, li, dd {
+  max-width: 65ch; /* largura confortável de leitura */
+  color: var(--text-muted);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+.container {
+  width: min(90%, 64rem);
+  margin-inline: auto;
+  padding-block: 1.25rem;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  padding: 0.75rem 1rem;
+  background: var(--primary);
+  color: var(--text-on-primary);
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+}
+a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.menu a[aria-current="page"] {
+  border-bottom-color: var(--primary);
+}
+.barra-acessibilidade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.barra-acessibilidade button {
+  background: var(--surface);
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  min-width: 44px;
+}
+.barra-acessibilidade button:hover {
+  background: var(--primary-light);
+}
+.barra-acessibilidade button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--text-on-primary);
+}
+main {
+  flex: 1;
+}
+section {
+  margin-block: 2.5rem;
+}
+.destaque-imagem {
+  margin: 1.5rem 0;
+}
+.destaque-imagem img {
+  display: block;
+  border-radius: 8px;
+}
+.destaque-imagem figcaption {
+  margin-block: 0.5rem;
+  color: var(--text-muted);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+.card h3 {
+  margin-top: 0;
+  color: var(--primary);
+}
+.emergencia {
+  background: var(--alert-light);
+  border: 2px solid var(--alert);
+  border-left-width: 8px;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+}
+.emergencia h2 {
+  margin-top: 0;
+  color: var(--alert);
+}
+.telefone {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.botao-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--text-on-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.botao-link:hover {
+  background: var(--primary-hover);
+}
+.tabela-rolagem {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+}
+th, td {
+  padding: 0.75rem;
+  text-align: left;
+  border: 1px solid #cbd5e1;
+}
+thead th {
+  background: var(--primary);
+  color: var(--text-on-primary);
+}
+tbody th {
+  background: var(--primary-light);
+}
+dt {
+  font-weight: 700;
+  margin-top: 1rem;
+}
+
+dd {
+  margin-left: 0;
+}
+form {
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  margin-top: 2rem;
+}
+fieldset {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+}
+legend {
+  font-weight: 700;
+  padding-inline: 0.25rem;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.dica {
+  margin: -0.25rem 0 0.5rem;
+  font-size: 0.875rem;
+}
+input, select, textarea, button {
+  font: inherit;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+}
+input, select, textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  background: var(--surface);
+  color: var(--text);
+}
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+.opcao input {
+  width: 1.25rem;
+  min-height: auto;
+  margin: 0;
+  accent-color: var(--primary);
+}
+.opcao label {
+  margin: 0;
+  font-weight: 400;
+}
+button {
+  background: var(--primary);
+  color: var(--text-on-primary);
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--primary-hover);
+}
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border: 3px solid var(--alert);
+}
+.mensagem-envio {
+  font-weight: 700;
+  color: var(--secondary);
+}
+footer {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border-top: 1px solid #cbd5e1;
+  padding-block: 1.5rem;
+}
+footer p {
+  margin-block: 0.25rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

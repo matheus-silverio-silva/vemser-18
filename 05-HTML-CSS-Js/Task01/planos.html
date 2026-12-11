@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Compare os planos Individual, Familiar e Empresarial e os prazos de carência da SerSaúde." />
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="./img/favicon.svg" />
+    <!-- Link de fontes (Plus Jakarta Sans no lugar da Montserrat da Aula01) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>Planos e Coberturas - SerSaúde - Plano de Saúde Acessível</title>
+  </head>
+  <body>
+    <!-- link de âncora: primeiro item do Tab, leva direto ao conteúdo -->
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header class="container">
+      <nav aria-label="Menu principal">
+        <!-- alt vazio: o nome "SerSaúde" já está escrito ao lado, o leitor de tela não repete -->
+        <a href="./index.html" class="logo">
+          <img src="./img/logo.svg" alt="" width="48" height="48" />
+          SerSaúde
+        </a>
+        <ul class="menu">
+          <li><a href="./index.html">Início</a></li>
+          <li><a href="./planos.html" aria-current="page">Planos e Coberturas</a></li>
+          <li><a href="./contato.html">Cotação e Atendimento</a></li>
+        </ul>
+      </nav>
+      <!-- Barra de Acessibilidade -->
+      <div class="barra-acessibilidade">
+        <button type="button" id="btn-aumentar-fonte" aria-label="A+ aumentar tamanho da fonte">A+</button>
+        <button type="button" id="btn-diminuir-fonte" aria-label="A- diminuir tamanho da fonte">A-</button>
+        <button type="button" id="btn-alto-contraste" aria-pressed="false">Alto contraste</button>
+      </div>
+    </header>
+
+    <!-- o conteúdo principal -->
+    <main id="conteudo-principal" class="container">
+      <h1>Planos e coberturas</h1>
+      <p>Compare as modalidades e confira os prazos de carência antes de contratar.</p>
+
+      <section aria-labelledby="titulo-modalidades">
+        <h2 id="titulo-modalidades">Modalidades de plano</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Individual</h3>
+            <p>Para 1 titular. Consultas, exames e internação, com ou sem coparticipação.</p>
+          </article>
+          <article class="card">
+            <h3>Familiar</h3>
+            <p>Titular, cônjuge e filhos no mesmo contrato, com obstetrícia e pediatria.</p>
+          </article>
+          <article class="card">
+            <h3>Empresarial</h3>
+            <p>Para empresas a partir de 2 vidas. Sem carência a partir de 30 vidas.</p>
+          </article>
+        </div>
+        <p><a href="./contato.html" class="botao-link">Solicitar cotação</a></p>
+      </section>
+
+      <section aria-labelledby="titulo-carencias">
+        <h2 id="titulo-carencias">Prazos de carência</h2>
+        <p>Carência é o tempo de espera entre a contratação e o uso de cada tipo de atendimento.</p>
+
+        <!-- caption = título da tabela | scope="col" = cabeçalho da coluna | scope="row" = cabeçalho da linha
+             assim o leitor de tela anuncia, por exemplo: "Parto a termo, Familiar, 300 dias" -->
+        <div class="tabela-rolagem">
+          <table>
+            <caption>Prazos de carência por procedimento e modalidade</caption>
+            <thead>
+              <tr>
+                <th scope="col">Procedimento</th>
+                <th scope="col">Individual</th>
+                <th scope="col">Familiar</th>
+                <th scope="col">Empresarial (30+ vidas)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Urgência e emergência</th>
+                <td>24 horas</td>
+                <td>24 horas</td>
+                <td>Sem carência</td>
+              </tr>
+              <tr>
+                <th scope="row">Consultas e exames simples</th>
+                <td>30 dias</td>
+                <td>30 dias</td>
+                <td>Sem carência</td>
+              </tr>
+              <tr>
+                <th scope="row">Internações e cirurgias</th>
+                <td>180 dias</td>
+                <td>180 dias</td>
+                <td>Sem carência</td>
+              </tr>
+              <tr>
+                <th scope="row">Parto a termo</th>
+                <td>300 dias</td>
+                <td>300 dias</td>
+                <td>Sem carência</td>
+              </tr>
+              <tr>
+                <th scope="row">Doenças preexistentes</th>
+                <td>24 meses</td>
+                <td>24 meses</td>
+                <td>Sem carência</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-autorizacao">
+        <h2 id="titulo-autorizacao">Como pedir autorização de exames</h2>
+        <!-- imagem informativa: o alt descreve todo o conteúdo do infográfico -->
+        <figure class="destaque-imagem">
+          <img
+            src="./img/infografico-autorizacao.svg"
+            alt="Infográfico em 4 etapas: 1, tenha o pedido médico com o código do exame; 2, envie pelo aplicativo ou pela Central 24h; 3, aguarde a análise em até 3 dias úteis; 4, receba a guia liberada por SMS e e-mail."
+            width="800"
+            height="260"
+          />
+          <figcaption>Etapas para liberar exames que precisam de autorização.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="titulo-glossario">
+        <h2 id="titulo-glossario">Glossário</h2>
+        <dl>
+          <dt>Carência</dt>
+          <dd>Período de espera antes de poder usar um tipo de atendimento.</dd>
+          <dt>Coparticipação</dt>
+          <dd>Valor pago a cada consulta ou exame, além da mensalidade.</dd>
+          <dt>Sinistralidade</dt>
+          <dd>Relação entre o que a operadora gasta com atendimentos e o que recebe de mensalidades.</dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p><strong>SerSaúde Operadora de Planos de Saúde</strong> — Registro ANS nº 000000 (operadora fictícia)</p>
+        <p>
+          Urgência 24h: <a href="tel:08007770000">0800 777 0000</a> |
+          Ouvidoria: <a href="tel:08007771111">0800 777 1111</a>
+        </p>
+        <small>&copy; <span id="ano-atual"></span> SerSaúde. Todos os direitos reservados.</small>
+      </div>
+    </footer>
+
+    <!-- defer garante que o DOM seja carregado antes do script -->
+    <script src="./js/script.js" defer></script>
+  </body>
+</html>

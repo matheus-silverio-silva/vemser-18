@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SerSaúde: planos de saúde com atendimento acessível e humanizado." />
+    <link rel="icon" type="image/x-icon" href="./img/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="./img/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>Início - SerSaúde - Plano de Saúde Acessível</title>
+  </head>
+  <body>
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header class="container">
+      <nav aria-label="Menu principal">
+        <a href="./index.html" class="logo">
+          <img src="./img/logo.svg" alt="SerSaúde" width="48" height="48" />
+          SerSaúde
+        </a>
+        <ul class="menu">
+          <li><a href="./index.html" aria-current="page">Início</a></li>
+          <li><a href="./planos.html">Planos e Coberturas</a></li>
+          <li><a href="./contato.html">Cotação e Atendimento</a></li>
+        </ul>
+      </nav>
+      <div class="barra-acessibilidade">
+        <button type="button" id="btn-aumentar-fonte" aria-label="A+ aumentar tamanho da fonte">A+</button>
+        <button type="button" id="btn-diminuir-fonte" aria-label="A- diminuir tamanho da fonte">A-</button>
+        <button type="button" id="btn-alto-contraste" aria-pressed="false">Alto contraste</button>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="container">
+      <h1>Saúde de qualidade, clara e acessível para você</h1>
+      <p>
+        Na SerSaúde, cuidar do seu bem-estar começa com informação transparente,
+        rede credenciada acolhedora e atendimento sem barreiras.
+      </p>
+      <a href="./contato.html" class="botao-link">Fazer cotação online</a>
+
+      <figure class="destaque-imagem">
+        <img
+          id="imagem-banner"
+          src="./img/banner-atendimento.jpg"
+          alt="Mulher sorridente, de fone de ouvido, em uma consulta online pelo notebook na sala de casa"
+          width="600"
+          height="400"
+        />
+        <figcaption>Telemedicina 24 horas: consulte um médico de casa, pelo computador ou celular.</figcaption>
+        <button type="button" id="btn-filtro-imagem" aria-pressed="false">
+          Alternar filtro da imagem
+        </button>
+      </figure>
+
+      <section aria-labelledby="titulo-diferenciais">
+        <h2 id="titulo-diferenciais">Por que escolher a SerSaúde?</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Carências sem letras miúdas</h3>
+            <p>Consulte prazos e coberturas em linguagem simples antes de contratar.</p>
+          </article>
+          <article class="card">
+            <h3>Telemedicina 24 horas</h3>
+            <p>Consultas online com clínicos e especialistas pelo celular ou computador.</p>
+          </article>
+          <article class="card">
+            <h3>Atendimento inclusivo</h3>
+            <p>Suporte em Libras, leitura simplificada e agendamento prioritário.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="emergencia" aria-labelledby="titulo-emergencia">
+        <h2 id="titulo-emergencia">Precisa de atendimento imediato?</h2>
+        <p>Em caso de risco à vida, ligue <a href="tel:192">192 (SAMU)</a>.</p>
+        <p class="telefone">Central de urgência 24h: <a href="tel:08007770000">0800 777 0000</a></p>
+        <p>Dúvidas ou cotação: <a href="./contato.html">formulário de atendimento</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p><strong>SerSaúde Operadora de Planos de Saúde</strong> — Registro ANS nº 000000 (operadora fictícia)</p>
+        <p>
+          Urgência 24h: <a href="tel:08007770000">0800 777 0000</a> |
+          Ouvidoria: <a href="tel:08007771111">0800 777 1111</a>
+        </p>
+        <small>&copy; <span id="ano-atual"></span> SerSaúde. Todos os direitos reservados.</small>
+      </div>
+    </footer>
+
+    <script src="./js/script.js" defer></script>
+  </body>
+</html>
