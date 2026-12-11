@@ -1,0 +1,138 @@
+==============================================================================
+ LABORATÓRIO INDIVIDUAL - DOCKER / GETTING STARTED
+ Vem Ser DBC - 18ª edição | Módulo 02 - Docker
+==============================================================================
+
+ Aluno: Matheus de Souza Silverio da Silva
+ Data:  26/10/2026
+
+ Tutorial seguido: https://docs.docker.com/get-started/tutorials/run-an-app/
+ Usuário Docker Hub: matheussouza123t
+
+==============================================================================
+ ETAPA 0 - PREPARAÇÃO DO AMBIENTE
+==============================================================================
+
+$ docker stop portal-v1 portal-v2
+portal-v1
+portal-v2
+
+==============================================================================
+ ETAPA 1 - CRIAR A PASTA DA ENTREGA E BAIXAR A APLICAÇÃO
+==============================================================================
+
+$ cd ~/vemser-18/02-docker
+$ mkdir 02-task-final
+$ cd 02-task-final
+$ git clone https://github.com/docker/getting-started-todo-app .
+Cloning into '.'...
+Receiving objects: 100% (231/231), 4.29 MiB | 10.76 MiB/s, done.
+Resolving deltas: 100% (113/113), done.
+
+$ rm -rf .git
+
+==============================================================================
+ ETAPA 2 - RODAR UM CONTAINER SIMPLES (welcome-to-docker)
+==============================================================================
+
+$ docker pull docker/welcome-to-docker
+Using default tag: latest
+Status: Downloaded newer image for docker/welcome-to-docker:latest
+docker.io/docker/welcome-to-docker:latest
+
+$ docker run --detach --name welcome --publish 8080:80 docker/welcome-to-docker
+1be5a6a1e9f37c2ad93cc9aa0f831ef87bb5714ccb67f8944d09d87a39389a15
+
+$ docker rm --force welcome
+welcome
+
+==============================================================================
+ ETAPA 3 - PREPARAR E VALIDAR O MANIFESTO DOCKER COMPOSE
+==============================================================================
+
+$ mv compose.yaml docker-compose.yml
+$ docker compose config --quiet
+(sem saída = manifesto válido)
+
+==============================================================================
+ ETAPA 4 - SUBIR A APLICAÇÃO COMPLETA COM DOCKER COMPOSE
+==============================================================================
+
+$ docker compose up --build --detach
+ ✔ Image mysql:9.3                      Pulled
+ ✔ Image phpmyadmin                     Pulled
+ ✔ Image traefik:v3.6                   Pulled
+ ✔ Image 02-task-final-backend          Built
+ ✔ Image 02-task-final-client           Built
+ ✔ Network 02-task-final_default        Created
+ ✔ Volume 02-task-final_todo-mysql-data Created
+ ✔ Container 02-task-final-proxy-1      Started
+ ✔ Container 02-task-final-phpmyadmin-1 Started
+ ✔ Container 02-task-final-mysql-1      Healthy
+ ✔ Container 02-task-final-client-1     Started
+ ✔ Container 02-task-final-backend-1    Started
+
+$ docker compose ps
+NAME                         IMAGE                   SERVICE      STATUS                    PORTS
+02-task-final-backend-1      02-task-final-backend   backend      Up 27 seconds
+02-task-final-client-1       02-task-final-client    client       Up 42 seconds
+02-task-final-mysql-1        mysql:9.3               mysql        Up 42 seconds (healthy)   3306/tcp, 33060/tcp
+02-task-final-phpmyadmin-1   phpmyadmin              phpmyadmin   Up 42 seconds             80/tcp
+02-task-final-proxy-1        traefik:v3.6            proxy        Up 43 seconds             0.0.0.0:80->80/tcp
+
+==============================================================================
+ ETAPA 5 - CONSTRUIR A PRÓPRIA IMAGEM DA APLICAÇÃO
+==============================================================================
+
+$ cd ~/vemser-18/02-docker/02-task-final
+$ docker build --tag matheussouza123t/getting-started-todo-app .
+[+] Building 12.2s (29/29) FINISHED
+ => [test 1/1] RUN npm run test
+ => [client-build 1/1] RUN npm run build
+ => => naming to docker.io/matheussouza123t/getting-started-todo-app:latest
+
+$ docker run --detach --name todo --publish 8080:3000 matheussouza123t/getting-started-todo-app
+57946d4f81ce3295ea0036e48b639e071b83e0a83b8b8cc72b013b9da46ca126
+
+==============================================================================
+ ETAPA 6 - PUBLICAR A IMAGEM NO DOCKER HUB
+==============================================================================
+
+$ docker login
+Authenticating with existing credentials... [Username: matheussouza123t]
+Login Succeeded
+
+$ docker push matheussouza123t/getting-started-todo-app
+Using default tag: latest
+The push refers to repository [docker.io/matheussouza123t/getting-started-todo-app]
+latest: digest: sha256:772201c31b5a0df73003b1d2861782fb2d14c99fc1b520a266f3a7cd1416c5b5 size: 856
+
+==============================================================================
+ ETAPA 7 - LIMPEZA
+==============================================================================
+
+$ docker rm --force todo
+todo
+
+$ docker compose down --volumes
+ ✔ Container 02-task-final-client-1     Removed
+ ✔ Container 02-task-final-proxy-1      Removed
+ ✔ Container 02-task-final-backend-1    Removed
+ ✔ Container 02-task-final-phpmyadmin-1 Removed
+ ✔ Container 02-task-final-mysql-1      Removed
+ ✔ Volume 02-task-final_todo-mysql-data Removed
+ ✔ Network 02-task-final_default        Removed
+
+==============================================================================
+ ETAPA 8 - VERSIONAMENTO DA ENTREGA NO GITHUB
+==============================================================================
+
+$ cd ~/vemser-18
+$ git status
+$ git add -A
+$ git commit -m "task final docker"
+$ git push
+
+==============================================================================
+ FIM
+==============================================================================
