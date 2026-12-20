@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sebo de livros usados: escolha na estante, encomende o que faltar e feche o pedido pelo WhatsApp.">
+  <title>Orelha | Sebo de livros usados</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="pular-link">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="#conteudo" class="logo">Orelha</a>
+
+      <nav aria-label="Navegação principal">
+        <button type="button" id="btn-menu" class="btn btn-contorno btn-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+        <ul id="menu" class="menu">
+          <li><a href="#estante">Estante</a></li>
+          <li><a href="#encomenda">Encomendar</a></li>
+          <li><a href="#pedido">Meu pedido (<span id="contador-pedido">0</span>)</a></li>
+          <li><button type="button" id="btn-contraste" class="btn btn-contorno" aria-pressed="false">Alto contraste</button></li>
+          <li>
+            <!-- O href é montado no app.js a partir de WHATSAPP_NUMERO -->
+            <a id="link-whatsapp" class="btn btn-whatsapp" href="#pedido" target="_blank" rel="noopener noreferrer">
+              WhatsApp <span class="so-leitor">(abre em nova aba)</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="abertura" aria-labelledby="titulo-abertura">
+      <div class="container abertura-grid">
+        <div class="abertura-texto">
+          <h1 id="titulo-abertura">Puxe um livro da estante.</h1>
+          <p>Somos um sebo pequeno. Você separa os usados que quer levar e fecha o pedido com a gente pelo WhatsApp.</p>
+          <a href="#estante" class="btn btn-principal">Ver a estante</a>
+        </div>
+        <!-- Lombadas geradas pelo app.js: cada uma leva ao card do livro -->
+        <ul id="lombadas" class="lombadas" aria-label="Livros na estante"></ul>
+      </div>
+    </section>
+
+    <section id="estante" class="secao container" aria-labelledby="titulo-estante">
+      <div class="secao-topo">
+        <h2 id="titulo-estante">Na estante</h2>
+        <div class="filtros" role="group" aria-label="Filtrar por gênero">
+          <button type="button" class="btn btn-filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="btn btn-filtro" data-filtro="romance" aria-pressed="false">Romance</button>
+          <button type="button" class="btn btn-filtro" data-filtro="contos" aria-pressed="false">Contos</button>
+          <button type="button" class="btn btn-filtro" data-filtro="poesia" aria-pressed="false">Poesia</button>
+        </div>
+      </div>
+      <p id="status-estante" class="so-leitor" role="status"></p>
+      <div id="lista-estante" class="cards"></div>
+    </section>
+
+    <section id="encomenda" class="secao secao-encomenda" aria-labelledby="titulo-encomenda">
+      <div class="container">
+        <h2 id="titulo-encomenda">Não achou? A gente procura.</h2>
+        <p class="apoio">Busque no catálogo da Open Library e encomende. O preço nós confirmamos na conversa.</p>
+
+        <form id="form-busca" class="busca" role="search">
+          <label for="termo">Título ou autor</label>
+          <div class="busca-linha">
+            <input type="search" id="termo" name="termo" required minlength="3" placeholder="Ex.: Lygia Fagundes Telles">
+            <button type="submit" id="btn-buscar" class="btn btn-principal">Buscar</button>
+          </div>
+        </form>
+
+        <p id="status-busca" class="status" role="status"></p>
+        <div id="lista-busca" class="cards"></div>
+      </div>
+    </section>
+
+    <section id="pedido" class="secao container" aria-labelledby="titulo-pedido">
+      <h2 id="titulo-pedido" tabindex="-1">Meu pedido</h2>
+
+      <div class="pedido-grid">
+        <div>
+          <p id="pedido-vazio">Nenhum livro separado ainda. <a href="#estante">Escolha na estante</a>.</p>
+          <ul id="lista-pedido" class="lista-pedido"></ul>
+          <p id="total-pedido" class="total" role="status"></p>
+        </div>
+
+        <form id="form-pedido" novalidate>
+          <div class="campo">
+            <label for="nome">Seu nome</label>
+            <input type="text" id="nome" name="nome" required minlength="3" autocomplete="name"
+              data-erro="Informe seu nome (mínimo de 3 letras)." aria-describedby="erro-nome">
+            <span id="erro-nome" class="erro"></span>
+          </div>
+
+          <fieldset class="opcoes">
+            <legend>Como quer receber?</legend>
+            <label><input type="radio" name="entrega" value="retirar" checked> Retirar no balcão</label>
+            <label><input type="radio" name="entrega" value="enviar"> Receber em casa</label>
+          </fieldset>
+
+          <!-- disabled tira os campos da validação enquanto a opção for "retirar" -->
+          <fieldset id="campos-endereco" class="endereco" hidden disabled>
+            <legend>Endereço</legend>
+            <div class="campo">
+              <label for="cep">CEP</label>
+              <input type="text" id="cep" name="cep" required pattern="\d{5}-\d{3}" maxlength="9" inputmode="numeric"
+                autocomplete="postal-code" placeholder="00000-000"
+                data-erro="Informe o CEP com 8 dígitos." aria-describedby="status-cep erro-cep">
+              <span id="status-cep" class="dica" role="status">O endereço é preenchido pelo CEP.</span>
+              <span id="erro-cep" class="erro"></span>
+            </div>
+            <div class="campo">
+              <label for="numero">Número e complemento</label>
+              <input type="text" id="numero" name="numero" required data-erro="Informe o número." aria-describedby="erro-numero">
+              <span id="erro-numero" class="erro"></span>
+            </div>
+            <div class="campo campo-largo">
+              <label for="rua">Rua</label>
+              <input type="text" id="rua" name="rua" required data-erro="Informe a rua." aria-describedby="erro-rua">
+              <span id="erro-rua" class="erro"></span>
+            </div>
+            <div class="campo">
+              <label for="bairro">Bairro</label>
+              <input type="text" id="bairro" name="bairro" required data-erro="Informe o bairro." aria-describedby="erro-bairro">
+              <span id="erro-bairro" class="erro"></span>
+            </div>
+            <div class="campo">
+              <label for="cidade">Cidade/UF</label>
+              <input type="text" id="cidade" name="cidade" required data-erro="Informe a cidade." aria-describedby="erro-cidade">
+              <span id="erro-cidade" class="erro"></span>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-whatsapp btn-enviar">Enviar pedido pelo WhatsApp</button>
+          <p id="status-pedido" class="status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>Orelha é um sebo fictício, criado como exercício do Vem Ser DBC. Dados de livros: <a href="https://openlibrary.org">Open Library</a>. Endereços: <a href="https://viacep.com.br">ViaCEP</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
